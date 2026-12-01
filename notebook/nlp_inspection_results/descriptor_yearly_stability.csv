@@ -1,0 +1,32 @@
+descriptor,created_year,requests,delayed,delay_rate,delay_rate_percent
+Car/Truck Music,2020,501,0,0.0,0.0
+Car/Truck Music,2021,573,0,0.0,0.0
+Car/Truck Music,2022,392,0,0.0,0.0
+Car/Truck Music,2023,293,0,0.0,0.0
+Car/Truck Music,2024,272,0,0.0,0.0
+Car/Truck Music,2025,184,0,0.0,0.0
+Car/Truck Music,2026,139,0,0.0,0.0
+Commercial Overnight Parking,2020,292,0,0.0,0.0
+Commercial Overnight Parking,2021,307,0,0.0,0.0
+Commercial Overnight Parking,2022,541,0,0.0,0.0
+Commercial Overnight Parking,2023,519,0,0.0,0.0
+Commercial Overnight Parking,2024,476,0,0.0,0.0
+Commercial Overnight Parking,2025,424,0,0.0,0.0
+Commercial Overnight Parking,2026,407,0,0.0,0.0
+For One Address,2020,29,28,0.9655172413793104,96.55
+For One Address,2021,29,28,0.9655172413793104,96.55
+For One Address,2022,57,57,1.0,100.0
+For One Address,2023,75,75,1.0,100.0
+For One Address,2024,65,65,1.0,100.0
+Rodents/Insects/Garbage,2020,12,11,0.9166666666666666,91.67
+Rodents/Insects/Garbage,2021,17,17,1.0,100.0
+Rodents/Insects/Garbage,2022,23,23,1.0,100.0
+Rodents/Insects/Garbage,2023,18,18,1.0,100.0
+Rodents/Insects/Garbage,2024,21,21,1.0,100.0
+Rodents/Insects/Garbage,2025,9,9,1.0,100.0
+Rodents/Insects/Garbage,2026,9,9,1.0,100.0
+Smoking Violation,2020,14,14,1.0,100.0
+Smoking Violation,2021,26,26,1.0,100.0
+Smoking Violation,2022,35,35,1.0,100.0
+Smoking Violation,2023,17,17,1.0,100.0
+Smoking Violation,2024,8,8,1.0,100.0

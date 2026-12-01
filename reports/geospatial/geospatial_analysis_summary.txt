@@ -1,0 +1,32 @@
+NYC 311 GEOSPATIAL ANALYSIS
+====================================
+Total cleaned records: 106,474
+Delayed records: 10,515
+Overall delay rate: 9.88%
+Average resolution time: 10.25 days
+
+BOROUGH RESULTS
+------------------------------------
+BROOKLYN: 32,356 complaints; 9.58% delayed
+QUEENS: 24,162 complaints; 8.75% delayed
+MANHATTAN: 23,609 complaints; 11.29% delayed
+BRONX: 23,091 complaints; 9.32% delayed
+STATEN ISLAND: 3,060 complaints; 13.79% delayed
+UNSPECIFIED: 116 complaints; 42.24% delayed
+MISSING: 80 complaints; 16.25% delayed
+
+GEOGRAPHIC CLUSTERING
+------------------------------------
+Valid NYC coordinate records: 105,029
+DBSCAN radius: 0.25 km
+Minimum points per cluster: 25
+Clusters found: 118
+Records assigned to clusters: 96,777
+Noise records: 8,252
+
+NOTES
+------------------------------------
+Complaint counts show volume, not delay risk by themselves.
+DBSCAN clusters show concentrations of recorded complaint locations.
+A hotspot does not prove that a location causes delays.
+Results describe this historical sample, not live NYC operations.

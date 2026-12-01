@@ -1,0 +1,31 @@
+{
+    "model": "RandomForestClassifier",
+    "n_estimators": 100,
+    "class_weight": "balanced",
+    "random_state": 42,
+    "split_strategy": "chronological_80_20",
+    "cutoff_date": "2025-07-01 23:02:56.400000",
+    "train_rows": 85179,
+    "test_rows": 21295,
+    "importance_method": "permutation_importance",
+    "importance_scoring": "f1",
+    "permutation_repeats": 3,
+    "training_seconds": 3.0,
+    "importance_seconds": 4.86,
+    "features": [
+        "agency",
+        "complaint_type",
+        "descriptor",
+        "location_type",
+        "incident_zip",
+        "borough",
+        "city",
+        "latitude",
+        "longitude",
+        "created_year",
+        "created_month",
+        "created_day_of_week",
+        "created_hour",
+        "is_weekend"
+    ]
+}

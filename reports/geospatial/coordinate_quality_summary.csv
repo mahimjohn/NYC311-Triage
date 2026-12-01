@@ -1,0 +1,6 @@
+measure,value
+Total records,106474
+Records with valid NYC coordinates,105029
+Records missing latitude or longitude,1445
+Records with coordinates outside NYC bounds,0
+Unique ZIP codes,205
