@@ -1,0 +1,168 @@
+
+.geo-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.geo-kpi-card,
+.geo-card {
+    background: #ffffff;
+    border: 1px solid #e8ecf2;
+    border-radius: 11px;
+    padding: 22px;
+    box-shadow: 0 2px 12px rgba(30, 50, 80, 0.05);
+    min-width: 0;
+}
+
+.geo-kpi-card span {
+    color: #778397;
+    font-size: 11px;
+}
+
+.geo-kpi-card h2 {
+    font-size: 27px;
+    color: #263449;
+    margin: 12px 0 6px;
+}
+
+.geo-kpi-card small {
+    color: #929baa;
+    font-size: 10px;
+}
+
+.geo-section-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 22px;
+}
+
+.geo-card {
+    margin-bottom: 22px;
+}
+
+.geo-card-heading {
+    margin-bottom: 20px;
+}
+
+.geo-card-heading h3 {
+    color: #263449;
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.geo-card-heading p {
+    color: #929baa;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.geo-chart-container {
+    height: 280px;
+    position: relative;
+}
+
+.geo-map-card {
+    margin-bottom: 22px;
+}
+
+#complaintMap {
+    width: 100%;
+    height: 420px;
+    border-radius: 9px;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.geo-note {
+    margin-top: 12px;
+    font-size: 10px;
+    color: #929baa;
+    line-height: 1.6;
+}
+
+.geo-analysis-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+    border-radius: 7px;
+}
+
+.geo-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.geo-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+    text-align: left;
+}
+
+.geo-table th {
+    background: #f5f7fb;
+    color: #657186;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 14px 12px;
+}
+
+.geo-table td {
+    color: #455166;
+    font-size: 11px;
+    padding: 14px 12px;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.geo-table tbody tr:hover {
+    background: #f8faff;
+}
+
+.geo-cluster-marker {
+    background: #1760c5;
+    color: white;
+    border: 2px solid white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+    box-shadow: 0 2px 7px rgba(0, 0, 0, 0.25);
+}
+
+@media (max-width: 1100px) {
+    .geo-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 750px) {
+    .geo-section-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #complaintMap {
+        height: 330px;
+    }
+}
+
+@media (max-width: 480px) {
+    .geo-kpi-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .geo-kpi-card,
+    .geo-card {
+        padding: 15px;
+    }
+
+    .geo-kpi-card h2 {
+        font-size: 21px;
+    }
+}

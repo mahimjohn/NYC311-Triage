@@ -1,0 +1,275 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NYC 311 | Analytics</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/analytics.css">
+    <link rel="stylesheet" href="../css/layout-fix.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">NYC</div>
+            <div>
+                <h2>311</h2>
+                <span>Service Intelligence</span>
+            </div>
+        </div>
+
+        <nav class="navigation">
+
+            <p class="nav-label">MAIN MENU</p>
+
+            <a href="../index.html" class="nav-item">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="dashboard.html" class="nav-item">
+                <span>◉</span> Live Monitoring
+            </a>
+
+            <a href="prediction.html" class="nav-item">
+                <span>⌁</span> Delay Prediction
+            </a>
+
+            <a href="analytics.html" class="nav-item active">
+                <span>▥</span> Analytics
+            </a>
+
+            <a href="geographic-analysis.html" class="nav-item">
+                <span>◎</span> Geographic Analysis
+            </a>
+
+            <p class="nav-label">MANAGEMENT</p>
+
+            <a href="about.html" class="nav-item">
+                <span>▤</span> About Project
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="system-status">
+                <span class="status-dot"></span>
+                System Overview
+                <small>Development mode</small>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="page-heading">
+
+                <button class="menu-toggle" id="menuToggle">☰</button>
+
+                <div>
+                    <h1>Analytics</h1>
+                    <p>NYC 311 Service Request Analysis</p>
+                </div>
+
+            </div>
+
+            <div class="profile">
+                <div class="avatar">M</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>Project Dashboard</small>
+                </div>
+            </div>
+
+        </header>
+
+
+        <section class="analytics-intro">
+
+            <div>
+                <h2>Data Analytics & Insights</h2>
+                <p>
+                    Understand complaint patterns, service delays,
+                    borough performance and complaint categories.
+                </p>
+            </div>
+
+            <button id="refreshAnalytics" class="refresh-button">
+                ↻ Refresh Data
+            </button>
+
+        </section>
+
+
+        <div id="analyticsStatus" class="analytics-status">
+            Loading analytics data...
+        </div>
+
+
+        <section class="analytics-kpis">
+
+            <div class="analytics-kpi">
+                <span>Total Complaints</span>
+                <h2 id="analyticsTotal">--</h2>
+                <small>Analysed service requests</small>
+            </div>
+
+            <div class="analytics-kpi">
+                <span>Delayed Complaints</span>
+                <h2 id="analyticsDelayed">--</h2>
+                <small>Resolution time above 7 days</small>
+            </div>
+
+            <div class="analytics-kpi">
+                <span>Average Resolution</span>
+                <h2 id="analyticsAverage">--</h2>
+                <small>Average days to resolution</small>
+            </div>
+
+            <div class="analytics-kpi">
+                <span>Delay Rate</span>
+                <h2 id="analyticsDelayRate">--</h2>
+                <small>Share of delayed complaints</small>
+            </div>
+
+        </section>
+
+
+        <section class="analytics-grid">
+
+            <div class="analytics-card analytics-wide">
+
+                <div class="analytics-card-heading">
+                    <h3>Complaint Trends Over Time</h3>
+                    <p>Monthly complaint volume in the analysed dataset</p>
+                </div>
+
+                <div class="analytics-chart">
+                    <canvas id="monthlyTrendChart"></canvas>
+                </div>
+
+            </div>
+
+
+            <div class="analytics-card">
+
+                <div class="analytics-card-heading">
+                    <h3>Complaints by Borough</h3>
+                    <p>Comparison of service request volume</p>
+                </div>
+
+                <div class="analytics-chart">
+                    <canvas id="analyticsBoroughChart"></canvas>
+                </div>
+
+            </div>
+
+
+            <div class="analytics-card">
+
+                <div class="analytics-card-heading">
+                    <h3>Delayed vs Non-delayed</h3>
+                    <p>Distribution based on the seven-day threshold</p>
+                </div>
+
+                <div class="analytics-chart analytics-doughnut">
+                    <canvas id="delayDistributionChart"></canvas>
+                </div>
+
+            </div>
+
+
+            <div class="analytics-card analytics-wide">
+
+                <div class="analytics-card-heading">
+                    <h3>Top Complaint Categories</h3>
+                    <p>Most frequently reported complaint types</p>
+                </div>
+
+                <div class="analytics-chart analytics-category-chart">
+                    <canvas id="categoryChart"></canvas>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="analytics-insights">
+
+            <div class="analytics-card">
+
+                <div class="analytics-card-heading">
+                    <h3>Key Findings</h3>
+                    <p>Insights from the analysed sample</p>
+                </div>
+
+                <div class="insight-list">
+
+                    <div class="insight-item">
+                        <span class="insight-number">01</span>
+                        <div>
+                            <strong id="insightLargestCategory">--</strong>
+                            <p>Most frequent complaint category in the sample.</p>
+                        </div>
+                    </div>
+
+                    <div class="insight-item">
+                        <span class="insight-number">02</span>
+                        <div>
+                            <strong id="insightLargestBorough">--</strong>
+                            <p>Borough with the highest complaint volume.</p>
+                        </div>
+                    </div>
+
+                    <div class="insight-item">
+                        <span class="insight-number">03</span>
+                        <div>
+                            <strong id="insightDelayRate">--</strong>
+                            <p>Of analysed complaints exceeded seven days.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <div class="analytics-disclaimer">
+            <strong>Data interpretation:</strong>
+            This dashboard uses a sampled dataset of NYC 311 requests.
+            Monthly volumes reflect the sampling method and should not
+            be interpreted as complete citywide complaint totals.
+        </div>
+
+
+        <footer class="footer">
+            <span>NYC 311 Service Request Triage System</span>
+            <span>Academic Project | CSE AIML</span>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="../js/analytics.js" defer></script>
+<script src="../js/app.js" defer></script>
+
+</body>
+</html>

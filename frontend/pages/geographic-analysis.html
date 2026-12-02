@@ -1,0 +1,322 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NYC 311 | Geographic Analysis</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/geographic-analysis.css">
+    <link rel="stylesheet" href="../css/layout-fix.css">
+
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">NYC</div>
+            <div>
+                <h2>311</h2>
+                <span>Service Intelligence</span>
+            </div>
+        </div>
+
+        <nav class="navigation">
+
+            <p class="nav-label">MAIN MENU</p>
+
+            <a href="../index.html" class="nav-item">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="dashboard.html" class="nav-item">
+                <span>◉</span> Live Monitoring
+            </a>
+
+            <a href="prediction.html" class="nav-item">
+                <span>⌁</span> Delay Prediction
+            </a>
+
+            <a href="analytics.html" class="nav-item">
+                <span>▥</span> Analytics
+            </a>
+
+            <a href="geographic-analysis.html" class="nav-item active">
+                <span>◎</span> Geographic Analysis
+            </a>
+
+            <p class="nav-label">MANAGEMENT</p>
+
+            <a href="about.html" class="nav-item">
+                <span>▤</span> About Project
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="system-status">
+                <span class="status-dot"></span>
+                System Overview
+                <small>Development mode</small>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="page-heading">
+
+                <button class="menu-toggle" id="menuToggle">☰</button>
+
+                <div>
+                    <h1>Geographic Analysis</h1>
+                    <p>NYC 311 Spatial Intelligence</p>
+                </div>
+
+            </div>
+
+            <div class="profile">
+                <div class="avatar">M</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>Project Dashboard</small>
+                </div>
+            </div>
+
+        </header>
+
+
+        <section class="welcome-section">
+
+            <div>
+                <h2>Geographic Intelligence</h2>
+                <p>
+                    Explore complaint distribution, borough performance
+                    and geographic service-request hotspots.
+                </p>
+            </div>
+
+        </section>
+
+
+        <section class="geo-kpi-grid">
+
+            <div class="geo-kpi-card">
+                <span>Total Records</span>
+                <h2 id="geoTotalRecords">--</h2>
+                <small>Analysed service requests</small>
+            </div>
+
+            <div class="geo-kpi-card">
+                <span>Valid Coordinates</span>
+                <h2 id="geoValidCoordinates">--</h2>
+                <small>Records with valid NYC locations</small>
+            </div>
+
+            <div class="geo-kpi-card">
+                <span>Coordinate Coverage</span>
+                <h2 id="geoCoverage">--</h2>
+                <small>Geographic data availability</small>
+            </div>
+
+            <div class="geo-kpi-card">
+                <span>Geographic Clusters</span>
+                <h2 id="geoClusterCount">--</h2>
+                <small>DBSCAN identified clusters</small>
+            </div>
+
+        </section>
+
+
+        <section class="geo-section-grid">
+
+            <div class="geo-card">
+
+                <div class="geo-card-heading">
+                    <h3>Complaints by Borough</h3>
+                    <p>Distribution of service requests across NYC</p>
+                </div>
+
+                <div class="geo-chart-container">
+                    <canvas id="geoBoroughChart"></canvas>
+                </div>
+
+            </div>
+
+
+            <div class="geo-card">
+
+                <div class="geo-card-heading">
+                    <h3>Delay Rate by Borough</h3>
+                    <p>Percentage of requests taking more than seven days</p>
+                </div>
+
+                <div class="geo-chart-container">
+                    <canvas id="geoDelayChart"></canvas>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="geo-card geo-map-card">
+
+            <div class="geo-card-heading">
+                <h3>NYC Complaint Geographic Distribution</h3>
+                <p>
+                    Geographic density and complaint concentration
+                </p>
+            </div>
+
+            <div id="complaintMap"></div>
+
+            <p class="geo-note">
+                Map markers represent the centres of identified DBSCAN clusters,
+                not individual complaint locations.
+            </p>
+
+        </section>
+
+
+        <section class="geo-section-grid">
+
+            <div class="geo-card">
+
+                <div class="geo-card-heading">
+                    <h3>Complaint Location Distribution</h3>
+                    <p>Spatial distribution of complaint records</p>
+                </div>
+
+                <img
+                    class="geo-analysis-image"
+                    src="/geospatial-assets/complaint_locations.png"
+                    alt="NYC complaint location distribution"
+                >
+
+            </div>
+
+
+            <div class="geo-card">
+
+                <div class="geo-card-heading">
+                    <h3>Geographic Hotspots</h3>
+                    <p>Density-based geographic cluster analysis</p>
+                </div>
+
+                <img
+                    class="geo-analysis-image"
+                    src="/geospatial-assets/top_geographic_hotspots.png"
+                    alt="Geographic hotspot clusters"
+                >
+
+            </div>
+
+        </section>
+
+
+        <section class="geo-card">
+
+            <div class="geo-card-heading">
+                <h3>Geographic Hotspot Summary</h3>
+                <p>Largest DBSCAN clusters from the analysis</p>
+            </div>
+
+            <div class="geo-table-wrapper">
+
+                <table class="geo-table">
+
+                    <thead>
+                        <tr>
+                            <th>Cluster</th>
+                            <th>Main Borough</th>
+                            <th>Complaints</th>
+                            <th>Delayed</th>
+                            <th>Delay Rate</th>
+                            <th>Centre</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="hotspotTableBody">
+
+                        <tr>
+                            <td colspan="6">Loading geographic data...</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <section class="geo-section-grid">
+
+            <div class="geo-card">
+
+                <div class="geo-card-heading">
+                    <h3>Borough Complaint Analysis</h3>
+                    <p>Existing geographic analysis results</p>
+                </div>
+
+                <img
+                    class="geo-analysis-image"
+                    src="/geospatial-assets/complaints_by_borough.png"
+                    alt="Complaints by borough chart"
+                >
+
+            </div>
+
+
+            <div class="geo-card">
+
+                <div class="geo-card-heading">
+                    <h3>Borough Delay Analysis</h3>
+                    <p>Existing borough delay-rate comparison</p>
+                </div>
+
+                <img
+                    class="geo-analysis-image"
+                    src="/geospatial-assets/delay_rate_by_borough.png"
+                    alt="Delay rate by borough chart"
+                >
+
+            </div>
+
+        </section>
+
+
+        <footer class="footer">
+            <span>NYC 311 Service Request Triage System</span>
+            <span>Academic Project | CSE AIML</span>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="../js/map.js" defer></script>
+<script src="../js/app.js" defer></script>
+
+</body>
+</html>

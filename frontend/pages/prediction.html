@@ -1,0 +1,440 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NYC 311 | Delay Prediction</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/prediction.css">
+    <link rel="stylesheet" href="../css/layout-fix.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">NYC</div>
+                <div>
+                    <h2>311</h2>
+                    <span>Service Intelligence</span>
+                </div>
+            </div>
+
+            <nav class="navigation">
+
+                <p class="nav-label">MAIN MENU</p>
+
+                <a href="../index.html" class="nav-item">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="dashboard.html" class="nav-item">
+                    <span>◉</span> Live Monitoring
+                </a>
+
+                <a href="prediction.html" class="nav-item active">
+                    <span>⌁</span> Delay Prediction
+                </a>
+
+                <a href="analytics.html" class="nav-item">
+                    <span>▥</span> Analytics
+                </a>
+
+                <a href="geographic-analysis.html" class="nav-item">
+                    <span>◎</span> Geographic Analysis
+                </a>
+
+                <p class="nav-label">MANAGEMENT</p>
+
+                <a href="about.html" class="nav-item">
+                    <span>▤</span> About Project
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="system-status">
+                    <span class="status-dot"></span>
+                    System Overview
+                    <small>Development mode</small>
+                </div>
+            </div>
+
+        </aside>
+
+
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div class="page-heading">
+                    <button class="menu-toggle" id="menuToggle">☰</button>
+
+                    <div>
+                        <h1>Delay Prediction</h1>
+                        <p>NYC 311 Service Request Intelligence</p>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+
+                    <div class="profile">
+                        <div class="avatar">M</div>
+
+                        <div>
+                            <strong>Administrator</strong>
+                            <small>Project Dashboard</small>
+                        </div>
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <section class="welcome-section">
+
+                <div>
+                    <h2>Service Request Prediction</h2>
+
+                    <p>
+                        Enter complaint information to estimate
+                        the likelihood of a service delay.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <section class="prediction-layout">
+
+
+                <div class="prediction-form-card">
+
+                    <div class="card-heading">
+                        <div>
+                            <h3>Complaint Information</h3>
+
+                            <p>
+                                Provide the details available when
+                                the complaint is created.
+                            </p>
+                        </div>
+                    </div>
+
+
+                    <form id="predictionForm" method="post">
+
+                        <div class="form-section">
+
+                            <h4>Request Details</h4>
+
+                            <div class="form-grid">
+
+                                <div class="form-group">
+                                    <label for="created_date">
+                                        Created Date and Time
+                                    </label>
+
+                                    <input
+                                        type="datetime-local"
+                                        id="created_date"
+                                        name="created_date"
+                                        required
+                                    >
+                                </div>
+
+
+                                <div class="form-group">
+                                    <label for="agency">
+                                        Agency
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="agency"
+                                        name="agency"
+                                        placeholder="Example: NYPD"
+                                        required
+                                    >
+                                </div>
+
+
+                                <div class="form-group">
+                                    <label for="complaint_type">
+                                        Complaint Type
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="complaint_type"
+                                        name="complaint_type"
+                                        placeholder="Example: Noise - Residential"
+                                        required
+                                    >
+                                </div>
+
+
+                                <div class="form-group">
+                                    <label for="descriptor">
+                                        Complaint Descriptor
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="descriptor"
+                                        name="descriptor"
+                                        placeholder="Example: Loud Music/Party"
+                                    >
+                                </div>
+
+
+                                <div class="form-group">
+                                    <label for="location_type">
+                                        Location Type
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="location_type"
+                                        name="location_type"
+                                        placeholder="Example: Residential Building"
+                                    >
+                                </div>
+
+
+                                <div class="form-group">
+                                    <label for="incident_zip">
+                                        ZIP Code
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="incident_zip"
+                                        name="incident_zip"
+                                        placeholder="Example: 10001"
+                                    >
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-section">
+
+                            <h4>Geographic Information</h4>
+
+                            <div class="form-grid">
+
+                                <div class="form-group">
+                                    <label for="borough">
+                                        Borough
+                                    </label>
+
+                                    <select
+                                        id="borough"
+                                        name="borough"
+                                        required
+                                    >
+                                        <option value="">Select Borough</option>
+                                        <option value="BRONX">Bronx</option>
+                                        <option value="BROOKLYN">Brooklyn</option>
+                                        <option value="MANHATTAN">Manhattan</option>
+                                        <option value="QUEENS">Queens</option>
+                                        <option value="STATEN ISLAND">Staten Island</option>
+                                    </select>
+                                </div>
+
+
+                                <div class="form-group">
+                                    <label for="city">
+                                        City
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="city"
+                                        name="city"
+                                        placeholder="Example: NEW YORK"
+                                    >
+                                </div>
+
+
+                                <div class="form-group">
+                                    <label for="latitude">
+                                        Latitude
+                                    </label>
+
+                                    <input
+                                        type="number"
+                                        id="latitude"
+                                        name="latitude"
+                                        step="any"
+                                        placeholder="Example: 40.7500"
+                                    >
+                                </div>
+
+
+                                <div class="form-group">
+                                    <label for="longitude">
+                                        Longitude
+                                    </label>
+
+                                    <input
+                                        type="number"
+                                        id="longitude"
+                                        name="longitude"
+                                        step="any"
+                                        placeholder="Example: -73.9900"
+                                    >
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-actions">
+
+                            <button
+                                type="reset"
+                                class="reset-button"
+                            >
+                                Clear Form
+                            </button>
+
+                            <button
+                                type="submit"
+                                class="predict-button"
+                                id="predictButton"
+                            >
+                                Predict Service Delay
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+
+                <div class="prediction-result-card">
+
+                    <div class="card-heading">
+                        <div>
+                            <h3>Prediction Result</h3>
+
+                            <p>
+                                Machine learning assessment
+                            </p>
+                        </div>
+                    </div>
+
+
+                    <div id="predictionPlaceholder" class="prediction-placeholder">
+
+                        <div class="placeholder-icon">⌁</div>
+
+                        <h3>Awaiting Prediction</h3>
+
+                        <p>
+                            Enter complaint information and click
+                            the prediction button to see the result.
+                        </p>
+
+                    </div>
+
+
+                    <div id="predictionResult" class="prediction-result hidden">
+
+                        <div class="result-status" id="resultStatus">
+                            --
+                        </div>
+
+                        <div class="probability-section">
+
+                            <span>Delay Probability</span>
+
+                            <h2 id="delayProbability">--%</h2>
+
+                            <div class="probability-bar">
+                                <div
+                                    id="probabilityFill"
+                                    class="probability-fill"
+                                ></div>
+                            </div>
+
+                        </div>
+
+
+                        <div class="result-details">
+
+                            <div>
+                                <span>Risk Level</span>
+                                <strong id="riskLevel">--</strong>
+                            </div>
+
+                            <div>
+                                <span>Decision Threshold</span>
+                                <strong id="decisionThreshold">50%</strong>
+                            </div>
+
+                            <div>
+                                <span>Prediction Model</span>
+                                <strong>Random Forest</strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="model-information">
+
+                        <h4>About the Model</h4>
+
+                        <p>
+                            Random Forest Classifier trained using
+                            chronological validation on NYC 311
+                            service request data.
+                        </p>
+
+                        <div class="model-status">
+                            <span class="status-dot"></span>
+                            Model artifact configured
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </section>
+
+
+            <footer class="footer">
+
+                <span>NYC 311 Service Request Triage System</span>
+
+                <span>Academic Project | CSE AIML</span>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="../js/prediction.js" defer></script>
+    <script src="../js/app.js" defer></script>
+
+</body>
+
+</html>

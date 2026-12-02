@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NYC 311 | Live Monitoring</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/monitoring.css">
+    <link rel="stylesheet" href="../css/layout-fix.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">NYC</div>
+            <div>
+                <h2>311</h2>
+                <span>Service Intelligence</span>
+            </div>
+        </div>
+
+        <nav class="navigation">
+
+            <p class="nav-label">MAIN MENU</p>
+
+            <a href="../index.html" class="nav-item">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="dashboard.html" class="nav-item active">
+                <span>◉</span> Live Monitoring
+            </a>
+
+            <a href="prediction.html" class="nav-item">
+                <span>⌁</span> Delay Prediction
+            </a>
+
+            <a href="analytics.html" class="nav-item">
+                <span>▥</span> Analytics
+            </a>
+
+            <a href="geographic-analysis.html" class="nav-item">
+                <span>◎</span> Geographic Analysis
+            </a>
+
+            <p class="nav-label">MANAGEMENT</p>
+
+            <a href="about.html" class="nav-item">
+                <span>▤</span> About Project
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="system-status">
+                <span class="status-dot"></span>
+                System Overview
+                <small>Development mode</small>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="page-heading">
+
+                <button class="menu-toggle" id="menuToggle">☰</button>
+
+                <div>
+                    <h1>Live Monitoring</h1>
+                    <p>NYC 311 Service Request Monitoring</p>
+                </div>
+
+            </div>
+
+            <div class="profile">
+                <div class="avatar">M</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>Monitoring Panel</small>
+                </div>
+            </div>
+
+        </header>
+
+
+        <section class="monitoring-intro">
+
+            <div>
+                <h2>System Monitoring Overview</h2>
+                <p>
+                    Monitor service request activity and system availability.
+                </p>
+            </div>
+
+            <div class="monitoring-actions">
+
+                <button id="refreshDashboard" class="refresh-button">
+                    ↻ Refresh Now
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <section class="monitoring-status-grid">
+
+            <div class="monitoring-status-card">
+
+                <span>API Connection</span>
+
+                <div class="monitoring-status-value">
+                    <span class="monitoring-dot" id="apiStatusDot"></span>
+                    <strong id="apiStatus">Checking...</strong>
+                </div>
+
+                <small>Backend availability</small>
+
+            </div>
+
+
+            <div class="monitoring-status-card">
+
+                <span>Automatic Refresh</span>
+
+                <div class="monitoring-status-value">
+                    <strong>60 seconds</strong>
+                </div>
+
+                <small>Dashboard refresh interval</small>
+
+            </div>
+
+
+            <div class="monitoring-status-card">
+
+                <span>Last Updated</span>
+
+                <div class="monitoring-status-value">
+                    <strong id="lastUpdated">--</strong>
+                </div>
+
+                <small>Most recent successful refresh</small>
+
+            </div>
+
+
+            <div class="monitoring-status-card">
+
+                <span>Monitoring Status</span>
+
+                <div class="monitoring-status-value">
+                    <strong id="monitoringStatus">Starting...</strong>
+                </div>
+
+                <small>Dashboard refresh process</small>
+
+            </div>
+
+        </section>
+
+
+        <section class="kpi-grid">
+
+            <div class="kpi-card">
+                <span>Total Complaints</span>
+                <h2 id="totalComplaints">--</h2>
+                <small>Analysed requests</small>
+            </div>
+
+            <div class="kpi-card">
+                <span>Delayed Complaints</span>
+                <h2 id="delayedComplaints">--</h2>
+                <small>Resolution above 7 days</small>
+            </div>
+
+            <div class="kpi-card">
+                <span>Average Resolution</span>
+                <h2 id="averageResolution">--</h2>
+                <small>Average resolution time</small>
+            </div>
+
+            <div class="kpi-card">
+                <span>Delay Rate</span>
+                <h2 id="delayRate">--</h2>
+                <small>Delayed request percentage</small>
+            </div>
+
+        </section>
+
+
+        <section class="dashboard-grid">
+
+            <div class="dashboard-card trend-card">
+
+                <div class="card-heading">
+                    <div>
+                        <h3>Complaint Activity</h3>
+                        <p>Monthly service request trends</p>
+                    </div>
+
+                    <select id="dateFilter">
+                        <option value="all">All Time</option>
+                        <option value="90">Last 90 Days</option>
+                        <option value="30">Last 30 Days</option>
+                    </select>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="complaintTrendChart"></canvas>
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-card borough-card">
+
+                <div class="card-heading">
+                    <div>
+                        <h3>Borough Distribution</h3>
+                        <p>Complaints by borough</p>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="boroughChart"></canvas>
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-card category-card">
+
+                <div class="card-heading">
+                    <div>
+                        <h3>Top Complaint Categories</h3>
+                        <p>Most reported service requests</p>
+                    </div>
+                </div>
+
+                <div id="categoryList" class="category-list">
+                    Loading categories...
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <div class="monitoring-footer">
+            <span>NYC 311 Service Request Triage System</span>
+            <span>Academic Project | CSE AIML</span>
+        </div>
+
+    </main>
+
+</div>
+
+<script src="../js/api.js" defer></script>
+<script src="../js/dashboard.js" defer></script>
+<script src="../js/monitoring.js" defer></script>
+<script src="../js/app.js" defer></script>
+
+</body>
+</html>

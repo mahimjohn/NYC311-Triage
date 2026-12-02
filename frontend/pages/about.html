@@ -1,0 +1,385 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NYC 311 | About Project</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/layout-fix.css">
+
+    <style>
+        .about-section {
+            background: white;
+            border: 1px solid #e8ecf2;
+            border-radius: 11px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .about-section h2 {
+            color: #263449;
+            font-size: 17px;
+            margin-bottom: 13px;
+        }
+
+        .about-section p {
+            color: #748094;
+            font-size: 12px;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+
+        .about-section ul {
+            padding-left: 20px;
+            color: #748094;
+            font-size: 12px;
+            line-height: 2;
+        }
+
+        .about-hero {
+            background: #1856ad;
+            border-radius: 12px;
+            padding: 32px;
+            color: white;
+            margin: 25px 0 22px;
+        }
+
+        .about-hero h2 {
+            font-size: 23px;
+            margin-bottom: 12px;
+        }
+
+        .about-hero p {
+            font-size: 12px;
+            line-height: 1.8;
+            max-width: 750px;
+            opacity: 0.9;
+        }
+
+        .about-tech-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 13px;
+            margin-top: 15px;
+        }
+
+        .about-tech {
+            background: #f5f7fb;
+            padding: 16px;
+            border-radius: 8px;
+        }
+
+        .about-tech strong {
+            display: block;
+            color: #263449;
+            font-size: 12px;
+            margin-bottom: 6px;
+        }
+
+        .about-tech span {
+            color: #8993a3;
+            font-size: 11px;
+        }
+
+        .about-footer {
+            padding: 20px 0;
+            color: #929baa;
+            font-size: 10px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        @media (max-width: 700px) {
+            .about-tech-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .about-hero {
+                padding: 22px;
+            }
+
+            .about-footer {
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">NYC</div>
+            <div>
+                <h2>311</h2>
+                <span>Service Intelligence</span>
+            </div>
+        </div>
+
+        <nav class="navigation">
+
+            <p class="nav-label">MAIN MENU</p>
+
+            <a href="../index.html" class="nav-item">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="dashboard.html" class="nav-item">
+                <span>◉</span> Live Monitoring
+            </a>
+
+            <a href="prediction.html" class="nav-item">
+                <span>⌁</span> Delay Prediction
+            </a>
+
+            <a href="analytics.html" class="nav-item">
+                <span>▥</span> Analytics
+            </a>
+
+            <a href="geographic-analysis.html" class="nav-item">
+                <span>◎</span> Geographic Analysis
+            </a>
+
+            <p class="nav-label">MANAGEMENT</p>
+
+            <a href="about.html" class="nav-item active">
+                <span>▤</span> About Project
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="page-heading">
+                <button class="menu-toggle" id="menuToggle">☰</button>
+
+                <div>
+                    <h1>About Project</h1>
+                    <p>Project Information and Documentation</p>
+                </div>
+            </div>
+
+            <div class="profile">
+                <div class="avatar">M</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>Project Dashboard</small>
+                </div>
+            </div>
+
+        </header>
+
+
+        <section class="about-hero">
+
+            <h2>NYC 311 Service Request Triage System</h2>
+
+            <p>
+                An intelligent data analytics and machine learning
+                application designed to analyse New York City 311
+                service requests, understand complaint patterns and
+                estimate the likelihood of delayed resolution.
+            </p>
+
+        </section>
+
+
+        <section class="about-section">
+
+            <h2>Project Overview</h2>
+
+            <p>
+                NYC 311 provides a channel through which residents can
+                report non-emergency problems and request city services.
+                This project uses historical service request data to
+                explore complaint trends, geographic patterns and
+                resolution performance.
+            </p>
+
+            <p>
+                The system combines data preprocessing, exploratory
+                analysis, machine learning and an interactive web
+                interface to support service-request analysis and
+                complaint-level delay prediction.
+            </p>
+
+        </section>
+
+
+        <section class="about-section">
+
+            <h2>Project Objectives</h2>
+
+            <ul>
+                <li>Analyse historical NYC 311 service request data.</li>
+                <li>Identify frequently reported complaint categories.</li>
+                <li>Compare complaint volumes across NYC boroughs.</li>
+                <li>Explore geographic complaint concentration using DBSCAN.</li>
+                <li>Predict whether a complaint may take more than seven days to resolve.</li>
+                <li>Provide an interactive interface for analytics and prediction.</li>
+            </ul>
+
+        </section>
+
+
+        <section class="about-section">
+
+            <h2>Dataset and Methodology</h2>
+
+            <p>
+                The project uses NYC 311 Service Requests data from
+                NYC Open Data. A sample of 108,000 records was collected
+                and processed for analysis.
+            </p>
+
+            <p>
+                After removing unresolved requests and invalid
+                resolution durations, the cleaned dataset contains
+                106,474 records.
+            </p>
+
+            <p>
+                Resolution time is calculated from the difference
+                between the request creation date and its closure date.
+                A request is classified as delayed when its resolution
+                takes more than seven days.
+            </p>
+
+            <p>
+                The dataset is sampled rather than a complete extract
+                of all NYC service requests. Results should therefore
+                be interpreted as findings from the analysed sample.
+            </p>
+
+        </section>
+
+
+        <section class="about-section">
+
+            <h2>Machine Learning Approach</h2>
+
+            <p>
+                The project evaluates multiple classification
+                algorithms for predicting delayed service requests.
+            </p>
+
+            <ul>
+                <li>Logistic Regression</li>
+                <li>Random Forest Classifier</li>
+                <li>Extra Trees Classifier</li>
+                <li>TF-IDF text feature experiment</li>
+                <li>Permutation feature importance</li>
+            </ul>
+
+            <p>
+                The Random Forest model achieved an F1-score of
+                approximately 0.7027 on the temporal test set.
+                Logistic Regression achieved higher recall at
+                approximately 0.9108.
+            </p>
+
+            <p>
+                These results are based on the project's temporal
+                validation experiment and do not guarantee
+                operational prediction performance.
+            </p>
+
+        </section>
+
+
+        <section class="about-section">
+
+            <h2>Technology Stack</h2>
+
+            <div class="about-tech-grid">
+
+                <div class="about-tech">
+                    <strong>Python</strong>
+                    <span>Data processing and machine learning</span>
+                </div>
+
+                <div class="about-tech">
+                    <strong>Flask</strong>
+                    <span>Backend API and application server</span>
+                </div>
+
+                <div class="about-tech">
+                    <strong>Pandas and NumPy</strong>
+                    <span>Data manipulation and analysis</span>
+                </div>
+
+                <div class="about-tech">
+                    <strong>Scikit-learn</strong>
+                    <span>Machine learning models</span>
+                </div>
+
+                <div class="about-tech">
+                    <strong>HTML, CSS and JavaScript</strong>
+                    <span>Frontend interface</span>
+                </div>
+
+                <div class="about-tech">
+                    <strong>Chart.js and Leaflet</strong>
+                    <span>Charts and geographic visualisation</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="about-section">
+
+            <h2>Project Modules</h2>
+
+            <ul>
+                <li>Service request dashboard and KPI monitoring.</li>
+                <li>Complaint analytics and trend visualisation.</li>
+                <li>Geographic analysis and hotspot exploration.</li>
+                <li>Machine learning delay prediction.</li>
+                <li>Live application and API health monitoring.</li>
+            </ul>
+
+        </section>
+
+
+        <section class="about-section">
+
+            <h2>Project Information</h2>
+
+            <p><strong>Project:</strong> NYC 311 Service Request Triage and Resolution-Time Prediction System</p>
+            <p><strong>Programme:</strong> B.Tech Computer Science and Engineering</p>
+            <p><strong>Specialisation:</strong> Artificial Intelligence and Machine Learning</p>
+            <p><strong>Institution:</strong> GLA University</p>
+
+        </section>
+
+
+        <footer class="about-footer">
+            <span>NYC 311 Service Request Triage System</span>
+            <span>Academic Project | CSE AIML</span>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="../js/app.js" defer></script>
+
+</body>
+</html>
